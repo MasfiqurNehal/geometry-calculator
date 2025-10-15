@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator | Geometry Converter</title>
+    <link rel="icon" href="images/calculator.png">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="m-8 bg-gradient-to-br from-sky-100 via-blue-50 to-indigo-100 min-h-screen flex flex-col justify-between">
+
+    <!-- Header -->
+    <header
+        class="navbar bg-gradient-to-r from-indigo-700 via-blue-600 to-sky-500 text-white rounded-xl shadow-lg mb-8 flex items-center justify-between px-4">
+        <div class="flex items-center gap-3">
+            <a href="index.html"
+                class="text-3xl font-bold tracking-wide drop-shadow-md hover:scale-105 transition-transform duration-300 cursor-pointer">
+                ← Geometry Converter
+            </a>
+        </div>
+    </header>
+
+    <!-- Calculator Section -->
+    <main class="flex justify-center items-center flex-1">
+        <div class="bg-white/70 backdrop-blur-md shadow-2xl rounded-2xl p-8 w-80 border border-white/40">
+            <h2 class="text-3xl font-bold text-center mb-6 text-gray-800">Calculator</h2>
+
+            <input id="display" type="text"
+                class="w-full text-right text-2xl p-3 mb-4 rounded-lg bg-white shadow-inner focus:outline-none"
+                disabled>
+
+            <div class="grid grid-cols-4 gap-3">
+                <!-- Top row: C on left, DEL on right -->
+                <button class="btn btn-error col-span-2" onclick="clearDisplay()">C</button>
+                <button class="btn btn-accent col-span-2" onclick="deleteLast()">DEL</button>
+
+                <!-- Row 1 -->
+                <button class="btn btn-neutral" onclick="appendValue('7')">7</button>
+                <button class="btn btn-neutral" onclick="appendValue('8')">8</button>
+                <button class="btn btn-neutral" onclick="appendValue('9')">9</button>
+                <button class="btn btn-primary" onclick="appendValue('/')">÷</button>
+
+                <!-- Row 2 -->
+                <button class="btn btn-neutral" onclick="appendValue('4')">4</button>
+                <button class="btn btn-neutral" onclick="appendValue('5')">5</button>
+                <button class="btn btn-neutral" onclick="appendValue('6')">6</button>
+                <button class="btn btn-primary" onclick="appendValue('*')">×</button>
+
+                <!-- Row 3 -->
+                <button class="btn btn-neutral" onclick="appendValue('1')">1</button>
+                <button class="btn btn-neutral" onclick="appendValue('2')">2</button>
+                <button class="btn btn-neutral" onclick="appendValue('3')">3</button>
+                <button class="btn btn-primary" onclick="appendValue('-')">−</button>
+
+                <!-- Row 4 -->
+                <button class="btn btn-neutral" onclick="appendValue('0')">0</button>
+                <button class="btn btn-neutral" onclick="appendValue('.')">.</button>
+                <button class="btn btn-success" onclick="calculate()">=</button>
+                <button class="btn btn-primary" onclick="appendValue('+')">+</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+        class="footer flex flex-col items-center bg-neutral text-neutral-content p-6 mt-12 rounded-t-2xl shadow-inner">
+
+        <!-- Developer Info with Portfolio Link -->
+        <div class="flex flex-col items-center space-y-1">
+            <p class="text-lg font-semibold text-blue-500">
+                Developed by:
+                <a href="https://masfiqurnehal.github.io/Protfolio/" target="_blank"
+                    class="text-white font-bold underline hover:text-yellow-400">
+                    Masfiqur Nehal
+                </a>
+            </p>
+            <p class="text-sm text-gray-300">Daffodil International University</p>
+            <!-- Copyright -->
+            <p class="text-gray-400 text-sm ">© 2025 All Rights Reserved</p>
+        </div>
+
+
+
+    </footer>
+
+
+
+    <!-- Script -->
+    <script>
+        const display = document.getElementById('display');
+
+        function appendValue(value) {
+            display.value += value;
+        }
+
+        function clearDisplay() {
+            display.value = '';
+        }
+
+        function deleteLast() {
+            display.value = display.value.slice(0, -1);
+        }
+
+        function calculate() {
+            try {
+                display.value = eval(display.value);
+            } catch {
+                display.value = 'Error';
+            }
+        }
+    </script>
+</body>
+
+</html>
